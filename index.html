@@ -1,7 +1,94 @@
 <!DOCTYPE html>
+<html lang="en">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Monsoon Mitra</title>
-<h1>Monsoon Mitra</h1>
-<p>Report local problems with a phone call.</p>
-<p><b>Status:</b> in development.</p>
+<meta name="color-scheme" content="light dark">
+<title>Monsoon Mitra: Community Voice Reporter</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Chettan+2:wght@500;700&family=Noto+Sans:wght@400;600&display=swap">
+<style>
+:root{--bg:#eef4f3;--ink:#10333a;--water:#0b5563;--line:#b9d0cd;--alert:#f2b705}
+@media (prefers-color-scheme:dark){:root{--bg:#0c2227;--ink:#e3f0ee;--water:#7fd0d6;--line:#2b4a50}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.05rem/1.65 'Noto Sans',sans-serif}
+main,header,footer{max-width:44rem;margin:auto;padding:1.5rem}
+h1,h2,h3{font-family:'Baloo Chettan 2',sans-serif;color:var(--water);line-height:1.2}
+h1{font-size:clamp(2.8rem,11vw,4.8rem);margin:2rem 0 0}
+.tag{font-size:1.5rem;margin:.2rem 0 1rem}
+h2{margin-top:2.5rem;border-bottom:3px solid var(--line);padding-bottom:.3rem}
+a{color:var(--water)}
+#map{height:320px;border-radius:8px}
+.note{border-left:6px solid var(--alert);padding:.4rem 1rem}
+</style>
+</head>
+<body>
+<header>
+  <h1>Monsoon Mitra</h1>
+  <p class="tag">Call it in. Get it seen.</p>
+  <p>A community voice reporter that aims to let people report local problems with an ordinary phone call. No app, no account, no typing.</p>
+  <p><strong>Status:</strong> in development.</p>
+</header>
+<main>
+  <h2>Why I’m building it</h2>
+  <p>My inspiration comes from the 2018 Kerala flood and what happened in a village during that time. Roads turned into streams, and many people struggled to get food and medicines.</p>
+  <p>In some houses, there were elderly people who urgently needed medicines. Fallen trees were blocking the way, so boats could not reach them. People carried the elders on their shoulders and took them to the relief camp.</p>
+  <p>Knowing where a route is blocked can matter as much as knowing where help is needed.</p>
+
+  <h2>How it will work</h2>
+  <ol>
+    <li>You call a phone number.</li>
+    <li>The voice agent asks what happened and where.</li>
+    <li>It repeats the details so you can confirm them.</li>
+    <li>The report is saved and shown on a map.</li>
+  </ol>
+
+  <h2>What you will be able to report</h2>
+  <ul>
+    <li>Waterlogging</li>
+    <li>Fallen trees</li>
+    <li>Damaged roads</li>
+    <li>Blocked drains</li>
+  </ul>
+
+  <h2>Urgency levels</h2>
+  <ul>
+    <li><strong>High:</strong> danger to people, or blocked emergency access.</li>
+    <li><strong>Medium:</strong> major road damage or waterlogging that disrupts travel.</li>
+    <li><strong>Low:</strong> minor drainage issues.</li>
+  </ul>
+
+  <h2>Sample report map</h2>
+  <p>These are made-up examples, not real incidents. Tap a pin to see the report.</p>
+  <div id="map">The map could not load. Check your internet connection.</div>
+
+  <h2>Built with</h2>
+  <p>Planned: Twilio Conversation Relay, Python, FastAPI, Gemini, SQLite, Leaflet and OpenStreetMap.</p>
+
+  <h2>Demo and code</h2>
+  <p>Demo video: coming soon.</p>
+  <p><a href="https://github.com/YOUR-USERNAME/monsoon-mitra">View the code on GitHub</a></p>
+
+  <p class="note">This is a prototype, not an emergency service. In an emergency, call <a href="tel:112">112</a>.</p>
+</main>
+<footer>Made by Anjana A Nair</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+if (window.L) {
+  var box = document.getElementById('map');
+  box.textContent = '';
+  var map = L.map(box, {scrollWheelZoom:false}).setView([9.5,76.5], 9);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution:'&copy; OpenStreetMap contributors'
+  }).addTo(map);
+  [[9.59,76.52,'Sample: fallen tree blocking a road (High)'],
+   [9.38,76.57,'Sample: waterlogged road (Medium)'],
+   [9.68,76.56,'Sample: blocked drain (Low)']
+  ].forEach(function(r){
+    L.marker([r[0],r[1]]).addTo(map).bindPopup(r[2]);
+  });
+}
+</script>
+</body>
+</html>
