@@ -3,6 +3,7 @@
 Report local problems such as fallen trees, waterlogging, damaged roads and blocked drains.
 
 **Status:** in development. The typed chat saves reports and shows them on a map. Phone calls are not connected yet.
+The map currently covers Thiruvalla, Kavumbhagom and Peringara, with approximate locations.
 
 ## How to run
 1. Install Python, then run `pip install google-genai`
