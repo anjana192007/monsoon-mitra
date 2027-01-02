@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monsoon Mitra reports</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>html,body,#map{height:100%;margin:0}</style>
+<div id="map"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+var map = L.map('map').setView([9.383, 76.56], 14);
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+  {attribution: '&copy; OpenStreetMap contributors'}).addTo(map);
+[[9.3796, 76.5445, "red", "#1 fallen tree (High)\u003cbr>school gate, Peringara\u003cbr>tree fallen on a small house with people in immediate danger\u003cbr>Approximate location"], [9.3856, 76.5756, "orange", "#2 Waterlogging (Medium)\u003cbr>Thiruvalla bus stand main road\u003cbr>Pipe leak causing water on the road and vehicles struggling to pass\u003cbr>Approximate location"], [9.3796, 76.5457, "green", "#3 blocked drain (Low)\u003cbr>in front of Perigara School\u003cbr>Small drain blocked with leaves, road is clear\u003cbr>Approximate location"], [9.3773, 76.5578, "red", "#4 fallen power line (High)\u003cbr>kavumbhagam jn\u003cbr>Power line fallen across the road, trapping people at the bus stop and causing a traffic jam.\u003cbr>Approximate location"], [9.3856, 76.57679999999999, "orange", "#5 pipe leakage and waterlogging (Medium)\u003cbr>Thiruvalla bus stand\u003cbr>pipe leakage causing waterlogging where vehicles are struggling to pass\u003cbr>Approximate location"], [9.3796, 76.5469, "green", "#6 blocked drain (Low)\u003cbr>in front of Peringara school\u003cbr>small drain blocked with leaves\u003cbr>Approximate location"], [9.3773, 76.559, "red", "#7 fallen power line (High)\u003cbr>Kavumbhagom junction bus stop, Thiruvalla\u003cbr>Power line fallen across the road trapping people at the bus stop and causing a traffic jam\u003cbr>Approximate location"], [9.3856, 76.57799999999999, "orange", "#8 Pipe leakage and waterlogging (Medium)\u003cbr>Thiruvalla bus stand\u003cbr>Road is full of water and vehicles are struggling to pass\u003cbr>Approximate location"], [9.3796, 76.5481, "green", "#9 blocked drain (Low)\u003cbr>in front of Peringara school\u003cbr>small drain blocked with leaves\u003cbr>Approximate location"], [9.3773, 76.5602, "red", "#10 fallen power line (High)\u003cbr>Kavumbhagom junction, Thiruvalla\u003cbr>Power line fallen across the road causing a traffic jam and trapping people near the bus stop.\u003cbr>Approximate location"]].forEach(function (p) {
+  L.circleMarker([p[0], p[1]], {radius: 9, color: p[2], fillOpacity: 0.7})
+    .addTo(map).bindPopup(p[3]);
+});
+</script>
